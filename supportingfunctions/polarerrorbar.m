@@ -18,6 +18,12 @@ else
     er_u = er;
 end
 
+% wrapping the histograms
+x = [x x(1)];
+y = [y y(1)];
+er_l = [er_l er_l(1)];
+er_u = [er_u er_u(1)];
+
 if nargin < 4
     h{1} = polarplot(x, y, 'LineWidth', 2);
     hold on    

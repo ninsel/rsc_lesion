@@ -4,6 +4,7 @@ function Tpos = load_DLC(filenames)
 % Creates a table (or cell array of tables) for each DLC csv file entered
 % in "filenames"
 %
+% Important: "EmptyLineRule" must be set to "read" (see line 55)
 %
 % nei 5/2025
 
@@ -52,7 +53,13 @@ for i = 1:length(filenames)
         varnames{emptyheaders(k)} = 'empty';
     end
 
-    Tpos{i} = readtable(filenames{i});
+    opts = detectImportOptions(filenames{i});  %THIS TURNS OUT TO BE VERY IMPORTANT FOR DLC FILES WITH EMPTY ROWS!!!!
+    opts.EmptyLineRule = 'read';
+%    setvartypes(opts, 'double'); %only works >v2023
+    for j = 1:length(opts.VariableTypes)
+        opts.VariableTypes{j} = 'double';
+    end
+    Tpos{i} = readtable(filenames{i}, opts);
     Tpos{i}.Properties.VariableNames = varnames(1:size(Tpos{i},2));
 end
 

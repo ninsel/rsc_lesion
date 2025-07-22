@@ -24,7 +24,7 @@ if nargin < 3
     timevec = linspace(-1*5,5,size(distEV{1},2)); % 601 element vector from -5 to 5
 end
     
-middle500 = find(abs(timevec) <= 0.5);
+middle500 = find(abs(timevec) <= .5);
 minus2 = find(timevec >= -3 & timevec <= -0.100);
 
 closesttouch = cell(size(distEV,1),1);
@@ -46,7 +46,7 @@ for i = 1:length(distEV)
 %       touchind{i} = 300*ones(1, size(rpeth,1)); % FOR TESTING ONLY!
         ct{i} = ct{i}';
        closesttouch{i} = closesttouch{i}';
-        touchind{i} = touchind{i}' + middle500(1) - 1;        
+            touchind{i} = touchind{i}' + middle500(1) - 1;        
     end
     if ~isempty(RvelEV{i})
         rpeth = RvelEV{i};        
