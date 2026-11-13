@@ -21,13 +21,17 @@ for i = 1:length(rdb.deguA)
     indTooLong = find(timelength > 6);
     ind_IDTL = intersect(indID, indTooLong);
     for j = 1:length(ind_IDTL)
-        whodat = find(rdb.be_who(ind_IDTL(j),:,i));
+        whodat = find(rdb.be_who(ind_IDTL(j),:,i) == 1);
         if isempty(whodat) | length(whodat) > 1
             nextwho = 1;
         else
             nextwho = find(rdb.be_who((ind_IDTL(j)+1):end,whodat,i));
         end        
-        nexttime = rdb.be_start_end(ind_IDTL(j)+nextwho(1),1,i);
+        if ~isempty(nextwho)
+            nexttime = rdb.be_start_end(ind_IDTL(j)+nextwho(1),1,i);
+        else
+            nexttime = rdb.be_start_end(ind_IDTL(j),1,i)+6;
+        end
         if nexttime - rdb.be_start_end(ind_IDTL(j),1,i) < 6
             rdb.be_start_end(ind_IDTL(j),2,i) = nexttime;
         else

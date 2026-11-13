@@ -1,4 +1,4 @@
-function cumsumbehav = Rdb_CumSum3(rdb_rr, bevec, inds, combinedegus, num_sec)
+function cumsumbehav = MCdb_CumSum(rdb_rr, bevec, inds, combinedegus, num_sec)
 % cumsum = Rdb_CumSum(rdb_rr, bevec, combinedegus)
 %
 % creates the cumulative sum matrices for each session
@@ -38,7 +38,7 @@ end
 if combinedegus == 1
     numbehaves = length(bevec);
     numanimals = 1;
-else
+else   
     numbehaves = length(bevec)*2;
     numanimals = 2; %THIS MEANS WE CAN"T APPLY IT TO 3-ANIMAL DATASETS
 end    
@@ -75,7 +75,8 @@ for k = 1:length(inds)
                 if numanimals == 1                    
                     aa_ind = find(beident == bevec(i)) ;
                 else %no longer combining face-to-face                  	 
-                    aa_ind = find(ceil(rdb_rr.be_who(:,j,curind)) == 1 & beident == bevec(i)) ;                    
+                    
+                    aa_ind = find(ceil(rdb_rr.be_who(:,j,curind)) == 1 & beident == bevec(i)) ;                          
                 end
                 if ~isempty(aa_ind)
                     data_a = reshape(timeandzeros(aa_ind,:)', 1, length(aa_ind)*2);

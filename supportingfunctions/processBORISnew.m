@@ -1,5 +1,4 @@
 function [be_start_end, be_identcode, be_who, be_ident, sess_se] = processBORISnew(filename, posnegbehave)
-%Edited by PDH 12/20
 %
 %[start_end identcode who] = processBORIS(filename, posnegbehave)
 %
@@ -23,6 +22,10 @@ function [be_start_end, be_identcode, be_who, be_ident, sess_se] = processBORISn
 %  which format and handles table accordingly
 %  -- Feb 2025: furher "fixes" to catch-up with BORIS table formating
 
+
+if ~ischar(filename)
+    dbs = 1;
+end
 
 [ppdata] = readcell(filename);
 
@@ -113,6 +116,11 @@ endkey = keys{indkey_end};
 
  %Loop through the behavior events, adding them to the start_end matrix and
  %identity cell array
+
+
+    if strcmp(filename, '11172025_xt07_10082_10081B_10095A_5_events.csv');
+        dbs =1
+    end
 	    
     for j = 1:length(bstarts)
         if ischar(ppdata{bstarts(j), col_ts})            
@@ -120,6 +128,7 @@ endkey = keys{indkey_end};
         else
             be_start_end(j,1) = ppdata{bstarts(j), col_ts};
         end
+
             be_ident{j} = ppdata{bstarts(j), col_behav};
             be_ident{j} = strip(be_ident{j});
 
